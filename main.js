@@ -1,6 +1,6 @@
 const I18N = {
   es: {
-    nav: { theme: 'Cambiar entre modo claro y oscuro', about: 'Sobre Julian', build: 'Servicios', projects: 'Proyectos', stack: 'Stack', contact: 'Contacto' },
+    nav: { theme: 'Cambiar entre modo claro y oscuro', about: 'Sobre Julian', edu: 'Formación', build: 'Servicios', projects: 'Proyectos', stack: 'Stack', contact: 'Contacto' },
     hero: {
       kicker: 'Julian Builes',
       t1: 'ARQUITECTO', t2: 'DE DATOS & IA',
@@ -13,6 +13,20 @@ const I18N = {
       p1: 'Julian es ingeniero de sistemas de la Pontificia Universidad Javeriana, graduado con honores, y cursa la maestría en Arquitecturas de Tecnologías de la Información en la Universidad de los Andes.',
       p2: 'Lleva cerca de cinco años en consultoría, con clientes de banca, energía (comercializadores de energía y proveedores de combustible), industria (cadenas de suministro) y construcción, entre otros. En los últimos años se ha dedicado a la ingeniería y arquitectura de datos: data lakes, data warehouses y automatización de procesos con datos, todo sobre AWS, con infraestructura como código y prácticas DevOps. Ha liderado equipos de entre 15 y 20 personas.',
       p3: 'Hoy combina esa base con la arquitectura de soluciones de inteligencia artificial: aplicaciones personalizadas que automatizan procesos en distintas industrias, desde proyectos simples hasta complejos, en cuestión de semanas.'
+    },
+    edu: {
+      title: 'Formación',
+      studies: 'Estudios',
+      certs: 'Certificaciones',
+      degrees: [
+        ['Maestría en Arquitecturas de Tecnologías de la Información', 'Universidad de los Andes · Bogotá', 'En curso desde enero de 2026'],
+        ['Ingeniería de Sistemas', 'Pontificia Universidad Javeriana · Bogotá', 'Graduado con honores · Ganador del «Encuentro Académico REDIS 2022»']
+      ],
+      certItems: [
+        ['AWS Cloud Practitioner', 'Amazon Web Services', 'Junio de 2024'],
+        ['Python Web Development with Django and Flask', 'Udemy', 'Mayo de 2021'],
+        ['Master Course Python 3', 'Udemy', 'Enero de 2020']
+      ]
     },
     projects: {
       title: 'Proyectos',
@@ -55,7 +69,7 @@ const I18N = {
     foot: { loc: 'Bogotá, Colombia' }
   },
   en: {
-    nav: { theme: 'Switch between light and dark mode', about: 'About', build: 'Services', projects: 'Projects', stack: 'Stack', contact: 'Contact' },
+    nav: { theme: 'Switch between light and dark mode', about: 'About', edu: 'Education', build: 'Services', projects: 'Projects', stack: 'Stack', contact: 'Contact' },
     hero: {
       kicker: 'Julian Builes',
       t1: 'DATA & AI', t2: 'ARCHITECT',
@@ -68,6 +82,20 @@ const I18N = {
       p1: 'Julian is a Systems Engineer from Pontificia Universidad Javeriana, graduated with honors, and is currently pursuing a Master\'s in Information Technology Architectures at Universidad de los Andes.',
       p2: 'He has close to five years in consulting, with clients in banking, energy (energy retailers and fuel suppliers), industry (supply chains) and construction, among others. In recent years he has focused on data engineering and architecture: data lakes, data warehouses and data-driven process automation, all on AWS, with infrastructure as code and DevOps practices. He has led teams of 15 to 20 people.',
       p3: 'Today he combines that foundation with AI solution architecture: custom applications that automate processes across industries, from simple to complex projects, in a matter of weeks.'
+    },
+    edu: {
+      title: 'Education',
+      studies: 'Studies',
+      certs: 'Certifications',
+      degrees: [
+        ['Master\'s in Information Technology Architectures', 'Universidad de los Andes · Bogotá', 'In progress since January 2026'],
+        ['Systems Engineering', 'Pontificia Universidad Javeriana · Bogotá', 'Graduated with honors · Winner of the "Academic Meeting REDIS 2022"']
+      ],
+      certItems: [
+        ['AWS Cloud Practitioner', 'Amazon Web Services', 'June 2024'],
+        ['Python Web Development with Django and Flask', 'Udemy', 'May 2021'],
+        ['Master Course Python 3', 'Udemy', 'January 2020']
+      ]
     },
     projects: {
       title: 'Projects',
@@ -162,6 +190,10 @@ function render(lang) {
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
 
   buildMap(t);
+
+  const mkEdu = ([h, s, d]) => { const n = el('article', 'edu-item glass', `<b>${h}</b><span>${s}</span><small>${d}</small>`); n.dataset.reveal = ''; return n; };
+  $('#studies').replaceChildren(...t.edu.degrees.map(mkEdu));
+  $('#certs').replaceChildren(...t.edu.certItems.map(mkEdu));
 
   const mkCase = ([s, h, p, tg, url]) => el('article', 'case', `<div><small>${s}</small><h3>${h}</h3></div><div><p>${p}</p><div class="tg">${tg.map(x => `<span>${x}</span>`).join('')}</div>${url ? `<a class="go" href="${url}" target="_blank" rel="noopener">${t.projects.visit} →</a>` : ''}</div>`);
   $('#caseTrack').replaceChildren(...t.projects.items.map(mkCase), ...t.projects.items.map(x => { const c = mkCase(x); c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('a').forEach(a => { a.tabIndex = -1; }); return c; }));
