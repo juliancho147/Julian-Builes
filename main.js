@@ -19,13 +19,11 @@ const I18N = {
       studies: 'Estudios',
       certs: 'Certificaciones',
       degrees: [
-        ['Maestría en Arquitecturas de Tecnologías de la Información', 'Universidad de los Andes · Bogotá', 'En curso desde enero de 2026'],
-        ['Ingeniería de Sistemas', 'Pontificia Universidad Javeriana · Bogotá', 'Graduado con honores · Ganador del «Encuentro Académico REDIS 2022»']
+        ['Maestría en Arquitecturas de Tecnologías de la Información', 'Universidad de los Andes · Bogotá', 'En curso desde enero de 2026', 'assets/uniandes.png', 'Logo de la Universidad de los Andes'],
+        ['Ingeniería de Sistemas', 'Pontificia Universidad Javeriana · Bogotá', 'Graduado con honores · Ganador del «Encuentro Académico REDIS 2022»', 'assets/javeriana.png', 'Logo de la Pontificia Universidad Javeriana']
       ],
       certItems: [
-        ['AWS Cloud Practitioner', 'Amazon Web Services', 'Junio de 2024'],
-        ['Python Web Development with Django and Flask', 'Udemy', 'Mayo de 2021'],
-        ['Master Course Python 3', 'Udemy', 'Enero de 2020']
+        ['AWS Certified Cloud Practitioner', 'Amazon Web Services', 'Junio de 2024', 'assets/aws-cloud-practitioner.png', 'Insignia AWS Certified Cloud Practitioner']
       ]
     },
     projects: {
@@ -88,13 +86,11 @@ const I18N = {
       studies: 'Studies',
       certs: 'Certifications',
       degrees: [
-        ['Master\'s in Information Technology Architectures', 'Universidad de los Andes · Bogotá', 'In progress since January 2026'],
-        ['Systems Engineering', 'Pontificia Universidad Javeriana · Bogotá', 'Graduated with honors · Winner of the "Academic Meeting REDIS 2022"']
+        ['Master\'s in Information Technology Architectures', 'Universidad de los Andes · Bogotá', 'In progress since January 2026', 'assets/uniandes.png', 'Universidad de los Andes logo'],
+        ['Systems Engineering', 'Pontificia Universidad Javeriana · Bogotá', 'Graduated with honors · Winner of the "Academic Meeting REDIS 2022"', 'assets/javeriana.png', 'Pontificia Universidad Javeriana logo']
       ],
       certItems: [
-        ['AWS Cloud Practitioner', 'Amazon Web Services', 'June 2024'],
-        ['Python Web Development with Django and Flask', 'Udemy', 'May 2021'],
-        ['Master Course Python 3', 'Udemy', 'January 2020']
+        ['AWS Certified Cloud Practitioner', 'Amazon Web Services', 'June 2024', 'assets/aws-cloud-practitioner.png', 'AWS Certified Cloud Practitioner badge']
       ]
     },
     projects: {
@@ -191,9 +187,9 @@ function render(lang) {
 
   buildMap(t);
 
-  const mkEdu = ([h, s, d]) => { const n = el('article', 'edu-item glass', `<b>${h}</b><span>${s}</span><small>${d}</small>`); n.dataset.reveal = ''; return n; };
-  $('#studies').replaceChildren(...t.edu.degrees.map(mkEdu));
-  $('#certs').replaceChildren(...t.edu.certItems.map(mkEdu));
+  const mkEdu = cls => ([h, s, d, img, alt]) => { const n = el('article', 'edu-item glass', `<div class="edu-logo ${cls}"><img src="${img}" alt="${alt}" loading="lazy"></div><div class="edu-txt"><b>${h}</b><span>${s}</span><small>${d}</small></div>`); n.dataset.reveal = ''; return n; };
+  $('#studies').replaceChildren(...t.edu.degrees.map(mkEdu('uni')));
+  $('#certs').replaceChildren(...t.edu.certItems.map(mkEdu('badge')));
 
   const mkCase = ([s, h, p, tg, url]) => el('article', 'case', `<div><small>${s}</small><h3>${h}</h3></div><div><p>${p}</p><div class="tg">${tg.map(x => `<span>${x}</span>`).join('')}</div>${url ? `<a class="go" href="${url}" target="_blank" rel="noopener">${t.projects.visit} →</a>` : ''}</div>`);
   $('#caseTrack').replaceChildren(...t.projects.items.map(mkCase), ...t.projects.items.map(x => { const c = mkCase(x); c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('a').forEach(a => { a.tabIndex = -1; }); return c; }));
