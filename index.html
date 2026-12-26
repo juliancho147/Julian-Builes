@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Julian Builes — Data & AI Architect</title>
+  <meta name="description" content="Julian Builes: arquitecto de datos e IA sobre AWS. Data lakes, data warehouses, automatización y aplicaciones con inteligencia artificial.">
+  <meta name="theme-color" content="#0b0a0a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var t = 'dark';
+      try { t = localStorage.getItem('theme') || 'dark'; } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="sky" id="sky" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+
+  <header class="nav glass">
+    <a class="brand" href="#top" aria-label="Julian Builes">JB<span>.</span></a>
+    <nav class="links" aria-label="Principal">
+      <a href="#about" data-i18n="nav.about"></a>
+      <a href="#build" data-i18n="nav.build"></a>
+      <a href="#projects" data-i18n="nav.projects"></a>
+      <a href="#stack" data-i18n="nav.stack"></a>
+      <a href="#contact" data-i18n="nav.contact"></a>
+    </nav>
+    <button type="button" class="theme" id="theme" aria-label="Tema">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="es" aria-pressed="true">ES</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="aura" data-par="0.08" aria-hidden="true"></div>
+      <div class="aura a2" data-par="0.15" aria-hidden="true"></div>
+      <figure class="portrait" id="portrait" hidden><img alt="Julian Builes"></figure>
+
+      <div class="hero-in wrap">
+        <p class="kicker" data-i18n="hero.kicker"></p>
+        <h1 class="giant">
+          <span class="line"><span class="w" style="--i:0" data-i18n="hero.t1"></span></span>
+          <span class="line"><span class="w" style="--i:1" data-i18n="hero.t2"></span></span>
+        </h1>
+        <p class="lead" data-i18n="hero.lead"></p>
+        <div class="cta">
+          <a class="pill solid" href="#contact"><span data-i18n="hero.cta1"></span><i aria-hidden="true">→</i></a>
+          <a class="pill ghost glass" href="#build" data-i18n="hero.cta2"></a>
+        </div>
+      </div>
+
+      <div class="stats wrap">
+        <article class="card glass" data-reveal><b>~5</b><span data-i18n="stats.years"></span></article>
+        <article class="card glass red" data-reveal><b>15–20</b><span data-i18n="stats.team"></span></article>
+        <a class="card glass" data-reveal href="https://github.com/juliancho147" target="_blank" rel="noopener"><b id="ghCount">29</b><span data-i18n="stats.github"></span></a>
+        <article class="card glass" data-reveal><b>IA</b><span data-i18n="stats.ai"></span></article>
+      </div>
+
+      <div class="tags wrap" aria-hidden="true">
+        <span>Data Lake</span><span>Data Warehouse</span><span>Terraform</span><span>DevOps</span><span>AI Apps</span><span>Automation</span>
+      </div>
+    </section>
+
+    <section id="about" class="sec wrap split">
+      <h2 data-reveal data-i18n="about.title"></h2>
+      <div class="copy" data-reveal>
+        <p data-i18n="about.p1"></p>
+        <p data-i18n="about.p2"></p>
+        <p data-i18n="about.p3"></p>
+      </div>
+    </section>
+
+    <section id="build" class="sec wrap">
+      <h2 data-reveal data-i18n="build.title"></h2>
+      <div class="map" id="map" data-reveal>
+        <div class="map-tools">
+          <div class="zoom glass" role="group" aria-label="Zoom">
+            <button type="button" id="zin" aria-label="Zoom +">+</button>
+            <button type="button" id="zout" aria-label="Zoom −">−</button>
+          </div>
+          <label class="search glass"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" autocomplete="off"></label>
+        </div>
+        <div class="stage" id="stage">
+          <svg class="flow" id="flow" aria-hidden="true"><path class="base"/><path class="beam"/></svg>
+          <div class="nodes" id="nodes"></div>
+        </div>
+        <svg class="link" id="link" aria-hidden="true"><path/></svg>
+        <aside class="detail glass" id="detail" aria-live="polite"></aside>
+      </div>
+    </section>
+
+    <section id="projects" class="sec">
+      <div class="wrap"><h2 data-reveal data-i18n="projects.title"></h2></div>
+      <div class="marquee wide"><div class="track slow" id="caseTrack"></div></div>
+    </section>
+
+    <section id="stack" class="sec">
+      <div class="wrap"><h2 data-reveal data-i18n="stack.title"></h2></div>
+      <div class="marquee half" id="marquee"><div class="track" id="logoTrack"></div></div>
+</section>
+
+    <section id="contact" class="sec close">
+      <div class="aura a3" data-par="0.1" aria-hidden="true"></div>
+      <div class="wrap">
+        <h2 class="giant-sm" data-reveal data-i18n="contact.title"></h2>
+        <div class="offers" id="offers"></div>
+        <div class="links-row" data-reveal>
+          <a class="pill solid" href="mailto:buiser147@hotmail.com"><span>buiser147@hotmail.com</span><i aria-hidden="true">→</i></a>
+          <a class="pill wa" id="waLink" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.4 15.1L2 22l5.05-1.6A9.9 9.9 0 1 0 12.04 2Zm0 18.1c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3 .9.9-2.9-.2-.3a8.1 8.1 0 1 1 6.7 3.6Zm4.5-6c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-1.4-.7-2.300-1.200-3.200-2.800-.2-.4.2-.4.7-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.200s1 2.600 1.100 2.800c.1.2 1.900 2.900 4.600 4 1.700.7 2.300.8 3.200.7.5-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.2-.2-.5-.3Z"/></svg><span>WhatsApp</span></a>
+          <a class="pill ghost glass" href="https://linkedin.com/in/julian-builes" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="pill ghost glass" href="https://github.com/juliancho147" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    <span>© <span id="yr"></span> Julian Camilo Builes Serrano</span>
+    <span data-i18n="foot.loc"></span>
+  </footer>
+
+  <a class="fab" id="waFab" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.4 15.1L2 22l5.05-1.6A9.9 9.9 0 1 0 12.04 2Zm0 18.1c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3 .9.9-2.9-.2-.3a8.1 8.1 0 1 1 6.7 3.6Zm4.5-6c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-1.4-.7-2.300-1.200-3.200-2.800-.2-.4.2-.4.7-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.200s1 2.600 1.100 2.800c.1.2 1.900 2.900 4.600 4 1.700.7 2.300.8 3.200.7.5-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.2-.2-.5-.3Z"/></svg></a>
+
+  <script src="main.js"></script>
+</body>
+</html>
