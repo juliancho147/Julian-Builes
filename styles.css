@@ -111,8 +111,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .aura.a3 { left: 50%; top: -20vmax; translate: -50% var(--py, 0); width: 70vmax; height: 70vmax; opacity: .55; }
 @keyframes drift { to { transform: translate3d(6vmax, 4vmax, 0) scale(1.08); } }
 
-.portrait { position: absolute; z-index: -1; right: -7%; bottom: 0; height: 84%; margin: 0; }
-.portrait img { height: 100%; width: auto; display: block; filter: contrast(1.05) saturate(.9); mask-image: radial-gradient(ellipse 50% 54% at 50% 46%, #000 42%, transparent 100%); -webkit-mask-image: radial-gradient(ellipse 50% 54% at 50% 46%, #000 42%, transparent 100%); }
+.portrait { position: absolute; z-index: -1; right: -12%; bottom: 0; height: 84%; margin: 0; }
+.portrait img { height: 100%; width: auto; display: block; filter: contrast(1.05) saturate(.9); -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22%), linear-gradient(to top, transparent 0, #000 14%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 0, #000 22%), linear-gradient(to top, transparent 0, #000 14%); mask-composite: intersect; }
 
 .kicker { font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: var(--accent-soft); margin-bottom: 18px; }
 .giant { font: 400 clamp(56px, 11.5vw, 175px)/.9 'Anton', sans-serif; letter-spacing: .005em; text-transform: uppercase; }
