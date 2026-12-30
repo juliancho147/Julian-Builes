@@ -111,11 +111,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .aura.a3 { left: 50%; top: -20vmax; translate: -50% var(--py, 0); width: 70vmax; height: 70vmax; opacity: .55; }
 @keyframes drift { to { transform: translate3d(6vmax, 4vmax, 0) scale(1.08); } }
 
-.portrait { position: absolute; z-index: -1; right: -12%; bottom: 0; height: 84%; margin: 0; }
+.portrait { position: absolute; z-index: -1; right: -6%; bottom: 0; height: min(84%, 46vw); margin: 0; }
 .portrait img { height: 100%; width: auto; display: block; filter: contrast(1.05) saturate(.9); -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22%), linear-gradient(to top, transparent 0, #000 14%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 0, #000 22%), linear-gradient(to top, transparent 0, #000 14%); mask-composite: intersect; }
 
 .kicker { font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: var(--accent-soft); margin-bottom: 18px; }
-.giant { font: 400 clamp(56px, 11.5vw, 175px)/.9 'Anton', sans-serif; letter-spacing: .005em; text-transform: uppercase; }
+.giant { font: 400 clamp(56px, 8.6vw, 150px)/.9 'Anton', sans-serif; letter-spacing: .005em; text-transform: uppercase; }
 .line { display: block; overflow: clip; padding-bottom: .04em; }
 .w { display: inline-block; transform: translateY(105%); animation: rise 1s var(--ease-enter) forwards; animation-delay: calc(var(--i) * 120ms + 150ms); }
 .giant .w { background: linear-gradient(180deg, var(--ink) 25%, var(--mute) 135%); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -271,13 +271,18 @@ h2::after { content: ''; display: block; width: 56px; height: 4px; background: v
   .node b { font-size: 12px; }
   .detail { position: static; translate: none; width: 100%; margin-top: 16px; }
 }
+@media (min-width: 901px) and (max-width: 1100px) {
+  .portrait { bottom: 15%; height: min(70%, 44vw); }
+}
 @media (max-width: 900px) {
         .links { display: none; }
   .theme { margin-left: auto; }
   .stats, .offers { grid-template-columns: 1fr 1fr; }
   .split { grid-template-columns: 1fr; }
   .split h2 { position: static; }
-  .portrait { opacity: .3; right: -14%; }
+  .hero { padding-top: 330px; }
+  .portrait { top: 84px; bottom: auto; right: 50%; translate: 50% 0; height: 250px; }
+  .portrait img { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22%, #000 78%, transparent 100%), linear-gradient(to top, transparent 0, #000 16%); mask-image: linear-gradient(to right, transparent 0, #000 22%, #000 78%, transparent 100%), linear-gradient(to top, transparent 0, #000 16%); }
 }
 @media (max-width: 560px) {
   .giant { font-size: 14.5vw; }
