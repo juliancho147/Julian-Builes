@@ -3,12 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Julian Builes — Data & AI Architect</title>
-  <meta name="description" content="Julian Builes: arquitecto de datos e IA sobre AWS. Data lakes, data warehouses, automatización y aplicaciones con inteligencia artificial.">
+  <title>Julian Builes — Cloud, Data & AI Architect</title>
+  <meta name="description" content="Julian Builes: Technical Lead, Cloud Architect y Data & AI Architect sobre AWS. Data lakes, data warehouses, infraestructura como código, automatización y aplicaciones con inteligencia artificial.">
+  <meta name="author" content="Julian Camilo Builes Serrano">
   <meta name="theme-color" content="#0b0a0a">
+  <link rel="canonical" href="https://juliancho147.github.io/Julian-Builes/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Julian Builes">
+  <meta property="og:title" content="Julian Builes — Cloud, Data & AI Architect">
+  <meta property="og:description" content="Technical Lead y arquitecto de soluciones cloud, datos e inteligencia artificial sobre AWS.">
+  <meta property="og:url" content="https://juliancho147.github.io/Julian-Builes/">
+  <meta property="og:image" content="https://juliancho147.github.io/Julian-Builes/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Julian Builes — Cloud, Data & AI Architect">
+  <meta name="twitter:image" content="https://juliancho147.github.io/Julian-Builes/assets/og.jpg">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Julian Camilo Builes Serrano","alternateName":"Julian Builes","jobTitle":"Technical Lead · Data Architect AWS","worksFor":{"@type":"Organization","name":"Periferia IT Group"},"url":"https://juliancho147.github.io/Julian-Builes/","image":"https://juliancho147.github.io/Julian-Builes/assets/julian.webp","address":{"@type":"PostalAddress","addressLocality":"Bogotá","addressCountry":"CO"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Pontificia Universidad Javeriana"},{"@type":"CollegeOrUniversity","name":"Universidad de los Andes"}],"knowsAbout":["AWS","Data engineering","Data lake","Data warehouse","Terraform","Artificial intelligence"],"sameAs":["https://www.linkedin.com/in/julian-builes","https://github.com/juliancho147"]}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
   <script>
     (function () {
       var t = 'dark';
@@ -16,20 +32,24 @@
       document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
     })();
   </script>
+  <link rel="preload" as="image" href="assets/julian.webp" type="image/webp">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip" href="#main" data-i18n="nav.skip"></a>
   <div class="sky" id="sky" aria-hidden="true"></div>
   <div class="progress" aria-hidden="true"><span id="bar"></span></div>
 
   <header class="nav glass">
     <a class="brand" href="#top" aria-label="Julian Builes">JB<span>.</span></a>
-    <nav class="links" aria-label="Principal">
+    <nav class="links" id="links" aria-label="Principal">
       <a href="#about" data-i18n="nav.about"></a>
-      <a href="#education" data-i18n="nav.edu"></a>
-      <a href="#build" data-i18n="nav.build"></a>
+      <a href="#experience" data-i18n="nav.exp"></a>
+      <a href="#expertise" data-i18n="nav.expertise"></a>
       <a href="#projects" data-i18n="nav.projects"></a>
       <a href="#stack" data-i18n="nav.stack"></a>
+      <a href="#education" data-i18n="nav.edu"></a>
+      <a href="#build" data-i18n="nav.build"></a>
       <a href="#contact" data-i18n="nav.contact"></a>
     </nav>
     <button type="button" class="theme" id="theme" aria-label="Tema">
@@ -40,25 +60,34 @@
       <button type="button" data-lang="es" aria-pressed="true">ES</button>
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
     </div>
+    <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="links" aria-label="Menú"><span></span><span></span></button>
   </header>
 
-  <main id="top">
+  <main id="main">
+    <span id="top"></span>
     <section class="hero">
       <div class="aura" data-par="0.08" aria-hidden="true"></div>
       <div class="aura a2" data-par="0.15" aria-hidden="true"></div>
-      <figure class="portrait" id="portrait" hidden><img alt="Julian Builes"></figure>
+      <div class="aura a4" aria-hidden="true"></div>
+      <div class="hero-grid" aria-hidden="true"></div>
 
-      <div class="hero-in wrap">
-        <p class="kicker" data-i18n="hero.kicker"></p>
-        <h1 class="giant">
-          <span class="line"><span class="w" style="--i:0" data-i18n="hero.t1"></span></span>
-          <span class="line"><span class="w" style="--i:1" data-i18n="hero.t2"></span></span>
-        </h1>
-        <p class="lead" data-i18n="hero.lead"></p>
-        <div class="cta">
-          <a class="pill solid" href="#contact"><span data-i18n="hero.cta1"></span><i aria-hidden="true">→</i></a>
-          <a class="pill ghost glass" href="#build" data-i18n="hero.cta2"></a>
+      <div class="hero-main wrap">
+        <div class="hero-in">
+          <p class="kicker"><i class="dot" aria-hidden="true"></i><span data-i18n="hero.kicker"></span></p>
+          <h1 class="giant">
+            <span class="line"><span class="w" style="--i:0" data-i18n="hero.t1"></span></span>
+            <span class="line"><span class="w" style="--i:1" data-i18n="hero.t2"></span></span>
+          </h1>
+          <ul class="roles" aria-label="Roles">
+            <li data-i18n="hero.r1"></li><li data-i18n="hero.r2"></li><li data-i18n="hero.r3"></li>
+          </ul>
+          <p class="lead" data-i18n="hero.lead"></p>
+          <div class="cta">
+            <a class="pill solid" href="#contact"><span data-i18n="hero.cta1"></span><i aria-hidden="true">→</i></a>
+            <a class="pill ghost glass" href="#projects" data-i18n="hero.cta2"></a>
+          </div>
         </div>
+        <figure class="portrait" id="portrait"><img src="assets/julian.webp" width="1200" height="1097" alt="Julian Builes" fetchpriority="high" decoding="async"></figure>
       </div>
 
       <div class="stats wrap">
@@ -80,6 +109,35 @@
         <p data-i18n="about.p2"></p>
         <p data-i18n="about.p3"></p>
       </div>
+    </section>
+
+    <section id="experience" class="sec wrap">
+      <h2 data-reveal data-i18n="exp.title"></h2>
+      <div class="path" id="path" data-reveal></div>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+
+    <section id="expertise" class="sec wrap">
+      <h2 data-reveal data-i18n="expertise.title"></h2>
+      <p class="sec-lead" data-reveal data-i18n="expertise.lead"></p>
+      <div class="spec-grid" id="spec"></div>
+    </section>
+
+    <section id="projects" class="sec wrap">
+      <h2 data-reveal data-i18n="projects.title"></h2>
+      <p class="sec-lead" data-reveal data-i18n="projects.lead"></p>
+      <div class="cases" id="cases"></div>
+    </section>
+
+    <dialog class="dlg" id="dlg" aria-labelledby="dlgTitle">
+      <button type="button" class="dlg-x" id="dlgX" aria-label="Cerrar">×</button>
+      <div id="dlgBody"></div>
+    </dialog>
+
+    <section id="stack" class="sec wrap">
+      <h2 data-reveal data-i18n="stack.title"></h2>
+      <p class="sec-lead" data-reveal data-i18n="stack.lead"></p>
+      <div class="stack-grid" id="stackGrid"></div>
     </section>
 
     <section id="education" class="sec wrap split">
@@ -111,16 +169,6 @@
       </div>
     </section>
 
-    <section id="projects" class="sec">
-      <div class="wrap"><h2 data-reveal data-i18n="projects.title"></h2></div>
-      <div class="marquee wide"><div class="track slow" id="caseTrack"></div></div>
-    </section>
-
-    <section id="stack" class="sec">
-      <div class="wrap"><h2 data-reveal data-i18n="stack.title"></h2></div>
-      <div class="marquee half" id="marquee"><div class="track" id="logoTrack"></div></div>
-</section>
-
     <section id="contact" class="sec close">
       <div class="aura a3" data-par="0.1" aria-hidden="true"></div>
       <div class="wrap">
@@ -143,6 +191,7 @@
 
   <a class="fab" id="waFab" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.4 15.1L2 22l5.05-1.6A9.9 9.9 0 1 0 12.04 2Zm0 18.1c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3 .9.9-2.9-.2-.3a8.1 8.1 0 1 1 6.7 3.6Zm4.5-6c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-1.4-.7-2.300-1.200-3.200-2.800-.2-.4.2-.4.7-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.200s1 2.600 1.100 2.800c.1.2 1.900 2.900 4.600 4 1.700.7 2.300.8 3.200.7.5-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.2-.2-.5-.3Z"/></svg></a>
 
+  <noscript><p class="wrap" style="padding:24px 0">Julian Builes — Technical Lead · Data Architect AWS. Cloud, Data &amp; AI Architect. Bogotá, Colombia. Este sitio necesita JavaScript para mostrar su contenido.</p></noscript>
   <script src="main.js"></script>
 </body>
 </html>
