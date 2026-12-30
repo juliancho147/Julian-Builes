@@ -111,8 +111,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .aura.a3 { left: 50%; top: -20vmax; translate: -50% var(--py, 0); width: 70vmax; height: 70vmax; opacity: .55; }
 @keyframes drift { to { transform: translate3d(6vmax, 4vmax, 0) scale(1.08); } }
 
-.portrait { position: absolute; z-index: -1; right: 4%; bottom: 0; height: 88%; margin: 0; }
-.portrait img { height: 100%; width: auto; display: block; filter: contrast(1.05) saturate(.9); mask-image: linear-gradient(to top, transparent, #000 18%); -webkit-mask-image: linear-gradient(to top, transparent, #000 18%); }
+.portrait { position: absolute; z-index: -1; right: -7%; bottom: 0; height: 84%; margin: 0; }
+.portrait img { height: 100%; width: auto; display: block; filter: contrast(1.05) saturate(.9); mask-image: radial-gradient(ellipse 50% 54% at 50% 46%, #000 42%, transparent 100%); -webkit-mask-image: radial-gradient(ellipse 50% 54% at 50% 46%, #000 42%, transparent 100%); }
 
 .kicker { font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: var(--accent-soft); margin-bottom: 18px; }
 .giant { font: 400 clamp(56px, 11.5vw, 175px)/.9 'Anton', sans-serif; letter-spacing: .005em; text-transform: uppercase; }
@@ -277,7 +277,7 @@ h2::after { content: ''; display: block; width: 56px; height: 4px; background: v
   .stats, .offers { grid-template-columns: 1fr 1fr; }
   .split { grid-template-columns: 1fr; }
   .split h2 { position: static; }
-  .portrait { opacity: .35; right: -10%; }
+  .portrait { opacity: .3; right: -14%; }
 }
 @media (max-width: 560px) {
   .giant { font-size: 14.5vw; }
